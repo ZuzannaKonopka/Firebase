@@ -41,7 +41,7 @@ fun DemoScreen(vm: ItemsViewModel = viewModel()) {
     var token by remember { mutableStateOf("…") }
     val context = LocalContext.current
 
-    // Demo FCM: zgoda na powiadomienia (Android 13+), temat i token
+    // TODO 2.1 – rozwiązanie: zgoda (Android 13+), temat i token
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted -> Log.d("FCM", "Zgoda na powiadomienia: $granted") }
@@ -53,7 +53,7 @@ fun DemoScreen(vm: ItemsViewModel = viewModel()) {
         Log.d("FCM", "Token: $token")
     }
 
-    // Demo FCM: wiadomość z danymi action=refresh
+    // Bonus zadania 2: wiadomość z danymi action=refresh
     LaunchedEffect(Unit) {
         LabEvents.refresh.collect {
             Toast.makeText(context, "FCM: action=refresh", Toast.LENGTH_SHORT).show()
@@ -61,12 +61,12 @@ fun DemoScreen(vm: ItemsViewModel = viewModel()) {
     }
 
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(16.dp)) {
-        Text("Firebase Demo: Firestore + FCM", style = MaterialTheme.typography.titleLarge)
+        Text("Zadania Firebase – $GROUP", style = MaterialTheme.typography.titleLarge)
         Text("Token FCM: ${token.take(16)}…  (pełny w Logcat, tag FCM)",
             style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(12.dp))
 
-        // Demo Firestore: zapis
+        // Zadanie 1: zapis
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             OutlinedTextField(
                 value = text, onValueChange = { text = it },
@@ -77,7 +77,7 @@ fun DemoScreen(vm: ItemsViewModel = viewModel()) {
         }
         Spacer(Modifier.height(12.dp))
 
-        // Demo Firestore: lista aktualizowana na żywo (klik = done, długie przytrzymanie = usuń)
+        // Zadanie 1: lista na żywo (klik = done, długie przytrzymanie = usuń)
         LazyColumn {
             items(items, key = { it.id }) { item ->
                 ListItem(

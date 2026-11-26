@@ -15,16 +15,18 @@ class ItemsRepository(group: String) {
         .collection("groups").document(group)
         .collection("items")
 
-    // Nasłuch na żywo: każda zmiana w bazie (także z konsoli) emituje nową listę
+    // TODO 1.2 – rozwiązanie
     fun observe(): Flow<List<Item>> = ref
         .orderBy("createdAt", Query.Direction.DESCENDING)
         .snapshots()
         .map { snapshot -> snapshot.toObjects<Item>() }
 
+    // TODO 1.1 – rozwiązanie
     suspend fun add(name: String) {
         ref.add(Item(name = name)).await()
     }
 
+    // Bonus
     suspend fun toggle(item: Item) {
         ref.document(item.id).update("done", !item.done).await()
     }
