@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "777515908410",
+    "project_id": "fir-demo-fee43",
+    "storage_bucket": "fir-demo-fee43.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:777515908410:android:027b5c404465c5e407a403",
+        "android_client_info": {
+          "package_name": "pl.zpsm.firebaselab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5uPCUzKlsf2k6_XMV72RVHZua0b30L6s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
